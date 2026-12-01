@@ -1,7 +1,7 @@
 /* Westworld theme: user confirms permission. Stream from the linked Internet Archive item. */
 (()=>{
  const toggle=document.getElementById('sound-toggle'),input=document.getElementById('sound-file'),status=document.getElementById('sound-status');
- if(!toggle)return;
+ if(!toggle || window.self !== window.top)return;
  const audio=new Audio(); audio.loop=true;audio.preload='auto';audio.volume=.32;
  const source='https://archive.org/download/tvtunes_32465/Westworld.mp3';
  const local='assets/westworld-theme.mp3';
